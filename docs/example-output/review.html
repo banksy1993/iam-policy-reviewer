@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM policy review</title><style>
+body{font:16px/1.6 system-ui,sans-serif;background:#f4f6fa;color:#182334;margin:0}main{max-width:980px;margin:auto;padding:32px 20px}h1{margin-bottom:0}section,.notice{background:white;padding:20px;margin:20px 0;border:1px solid #d6deea;border-radius:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f8;padding:16px}code{overflow-wrap:anywhere}summary{cursor:pointer}.eyebrow{color:#3c597b;font-weight:600}h2{font-size:1.2rem}@media print{body{background:white}details{display:block}}
+</style></head><body><main><p class="eyebrow">OFFLINE POLICY TRIAGE</p><h1>IAM policy review</h1>
+<p>4 statements · 8 rule matches · Priorities describe review order, not proven severity.</p>
+<div class="notice"><strong>Human review required</strong><ul><li>This is structural triage, not full AWS policy validation or an effective-permissions calculation.</li><li>Only identity-based policy documents are supported. Resource policies, trust policies, SCPs, and RCPs are out of scope.</li><li>Conditions and Deny statements are preserved but not evaluated; they do not suppress Allow rule matches.</li><li>Actions, ARNs, service resource support, policy variables, and condition operators are not checked against AWS catalogs.</li><li>No rule matches does not mean a policy is safe, deployable, or least privilege.</li></ul></div>
+<section><h2>IAM001: Allow uses the all-actions token</h2><p><strong>high review priority</strong> · Statement[0] · SyntheticBroadAllow</p><p>Action &#x27;*&#x27; matches broadly. This match alone does not establish usable administrator access.</p><p><strong>Review:</strong> Identify required operations and review resource scope, conditions, and other policies before narrowing the statement.</p><p><strong>Matched Action:</strong> <code>[&quot;*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Action&quot;: &quot;*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+    }
+  },
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+}</pre></details></section><section><h2>IAM006: Allow uses NotResource; manual review required</h2><p><strong>high review priority</strong> · Statement[2] · SyntheticExclusionAllow</p><p>NotResource defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</p><p><strong>Review:</strong> Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</p><p><strong>Matched NotResource:</strong> <code>[&quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;NotAction&quot;: &quot;iam:*&quot;,
+  &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+  &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+}</pre></details></section><section><h2>IAM002: Allow uses a service-wide action wildcard</h2><p><strong>medium review priority</strong> · Statement[1] · SyntheticStorageWildcard</p><p>The action pattern covers the service&#x27;s actions; resource and condition applicability still matter.</p><p><strong>Review:</strong> Review the required operations against the service authorization reference and prefer explicit actions where appropriate.</p><p><strong>Matched Action:</strong> <code>[&quot;s3:*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Action&quot;: [
+    &quot;s3:*&quot;,
+    &quot;iam:Get*&quot;
+  ],
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+}</pre></details></section><section><h2>IAM003: Allow uses a partial action wildcard</h2><p><strong>medium review priority</strong> · Statement[1] · SyntheticStorageWildcard</p><p>An asterisk or question mark can match multiple action names, including future matching actions.</p><p><strong>Review:</strong> Inspect which actions the pattern matches and whether its ongoing breadth is intentional.</p><p><strong>Matched Action:</strong> <code>[&quot;iam:Get*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Action&quot;: [
+    &quot;s3:*&quot;,
+    &quot;iam:Get*&quot;
+  ],
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+}</pre></details></section><section><h2>IAM005: Allow uses NotAction; manual review required</h2><p><strong>medium review priority</strong> · Statement[2] · SyntheticExclusionAllow</p><p>NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</p><p><strong>Review:</strong> Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</p><p><strong>Matched NotAction:</strong> <code>[&quot;iam:*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;NotAction&quot;: &quot;iam:*&quot;,
+  &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+  &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+}</pre></details></section><section><h2>IAM004: Allow uses the all-resources token</h2><p><strong>informational review priority</strong> · Statement[0] · SyntheticBroadAllow</p><p>Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.</p><p><strong>Review:</strong> Check action-specific resource support before considering a narrower ARN or splitting the statement.</p><p><strong>Matched Resource:</strong> <code>[&quot;*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Action&quot;: &quot;*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+    }
+  },
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+}</pre></details></section><section><h2>IAM004: Allow uses the all-resources token</h2><p><strong>informational review priority</strong> · Statement[1] · SyntheticStorageWildcard</p><p>Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.</p><p><strong>Review:</strong> Check action-specific resource support before considering a narrower ARN or splitting the statement.</p><p><strong>Matched Resource:</strong> <code>[&quot;*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Action&quot;: [
+    &quot;s3:*&quot;,
+    &quot;iam:Get*&quot;
+  ],
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+}</pre></details></section><section><h2>IAM005: Deny uses NotAction; manual review required</h2><p><strong>informational review priority</strong> · Statement[3] · SyntheticRegionalDeny</p><p>NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</p><p><strong>Review:</strong> Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</p><p><strong>Matched NotAction:</strong> <code>[&quot;iam:*&quot;]</code></p><details><summary>Exact statement context (not evaluated)</summary><pre>{
+  &quot;Condition&quot;: {
+    &quot;StringNotEquals&quot;: {
+      &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+    }
+  },
+  &quot;Effect&quot;: &quot;Deny&quot;,
+  &quot;NotAction&quot;: [
+    &quot;iam:*&quot;
+  ],
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Sid&quot;: &quot;SyntheticRegionalDeny&quot;
+}</pre></details></section><section><h2>Complete supplied policy</h2><pre>{
+  &quot;Statement&quot;: [
+    {
+      &quot;Action&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: {
+          &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+        }
+      },
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+    },
+    {
+      &quot;Action&quot;: [
+        &quot;s3:*&quot;,
+        &quot;iam:Get*&quot;
+      ],
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+    },
+    {
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;NotAction&quot;: &quot;iam:*&quot;,
+      &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+      &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+    },
+    {
+      &quot;Condition&quot;: {
+        &quot;StringNotEquals&quot;: {
+          &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+        }
+      },
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;NotAction&quot;: [
+        &quot;iam:*&quot;
+      ],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Sid&quot;: &quot;SyntheticRegionalDeny&quot;
+    }
+  ],
+  &quot;Version&quot;: &quot;2012-10-17&quot;
+}</pre></section>
+<p>Generated locally. No AWS calls, policy changes, or external assets.</p></main></body></html>

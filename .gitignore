@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+reports/
+private-data/
+.env
+.DS_Store

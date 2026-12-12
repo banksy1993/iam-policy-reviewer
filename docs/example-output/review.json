@@ -1,0 +1,253 @@
+{
+  "allow_statement_count": 3,
+  "counts_by_review_priority": {
+    "high": 2,
+    "informational": 3,
+    "medium": 3
+  },
+  "deny_statement_count": 1,
+  "findings": [
+    {
+      "effect": "Allow",
+      "explanation": "Action '*' matches broadly. This match alone does not establish usable administrator access.",
+      "field": "Action",
+      "matched_values": [
+        "*"
+      ],
+      "recommendation": "Identify required operations and review resource scope, conditions, and other policies before narrowing the statement.",
+      "review_priority": "high",
+      "rule_id": "IAM001",
+      "statement_context": {
+        "Action": "*",
+        "Condition": {
+          "StringEquals": {
+            "aws:RequestedRegion": "us-west-2"
+          }
+        },
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticBroadAllow"
+      },
+      "statement_index": 0,
+      "statement_sid": "SyntheticBroadAllow",
+      "title": "Allow uses the all-actions token"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "NotResource defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+      "field": "NotResource",
+      "matched_values": [
+        "arn:aws:s3:::amzn-s3-demo-excluded-bucket"
+      ],
+      "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+      "review_priority": "high",
+      "rule_id": "IAM006",
+      "statement_context": {
+        "Effect": "Allow",
+        "NotAction": "iam:*",
+        "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+        "Sid": "SyntheticExclusionAllow"
+      },
+      "statement_index": 2,
+      "statement_sid": "SyntheticExclusionAllow",
+      "title": "Allow uses NotResource; manual review required"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "The action pattern covers the service's actions; resource and condition applicability still matter.",
+      "field": "Action",
+      "matched_values": [
+        "s3:*"
+      ],
+      "recommendation": "Review the required operations against the service authorization reference and prefer explicit actions where appropriate.",
+      "review_priority": "medium",
+      "rule_id": "IAM002",
+      "statement_context": {
+        "Action": [
+          "s3:*",
+          "iam:Get*"
+        ],
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticStorageWildcard"
+      },
+      "statement_index": 1,
+      "statement_sid": "SyntheticStorageWildcard",
+      "title": "Allow uses a service-wide action wildcard"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "An asterisk or question mark can match multiple action names, including future matching actions.",
+      "field": "Action",
+      "matched_values": [
+        "iam:Get*"
+      ],
+      "recommendation": "Inspect which actions the pattern matches and whether its ongoing breadth is intentional.",
+      "review_priority": "medium",
+      "rule_id": "IAM003",
+      "statement_context": {
+        "Action": [
+          "s3:*",
+          "iam:Get*"
+        ],
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticStorageWildcard"
+      },
+      "statement_index": 1,
+      "statement_sid": "SyntheticStorageWildcard",
+      "title": "Allow uses a partial action wildcard"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+      "field": "NotAction",
+      "matched_values": [
+        "iam:*"
+      ],
+      "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+      "review_priority": "medium",
+      "rule_id": "IAM005",
+      "statement_context": {
+        "Effect": "Allow",
+        "NotAction": "iam:*",
+        "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+        "Sid": "SyntheticExclusionAllow"
+      },
+      "statement_index": 2,
+      "statement_sid": "SyntheticExclusionAllow",
+      "title": "Allow uses NotAction; manual review required"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "Resource '*' may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.",
+      "field": "Resource",
+      "matched_values": [
+        "*"
+      ],
+      "recommendation": "Check action-specific resource support before considering a narrower ARN or splitting the statement.",
+      "review_priority": "informational",
+      "rule_id": "IAM004",
+      "statement_context": {
+        "Action": "*",
+        "Condition": {
+          "StringEquals": {
+            "aws:RequestedRegion": "us-west-2"
+          }
+        },
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticBroadAllow"
+      },
+      "statement_index": 0,
+      "statement_sid": "SyntheticBroadAllow",
+      "title": "Allow uses the all-resources token"
+    },
+    {
+      "effect": "Allow",
+      "explanation": "Resource '*' may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.",
+      "field": "Resource",
+      "matched_values": [
+        "*"
+      ],
+      "recommendation": "Check action-specific resource support before considering a narrower ARN or splitting the statement.",
+      "review_priority": "informational",
+      "rule_id": "IAM004",
+      "statement_context": {
+        "Action": [
+          "s3:*",
+          "iam:Get*"
+        ],
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticStorageWildcard"
+      },
+      "statement_index": 1,
+      "statement_sid": "SyntheticStorageWildcard",
+      "title": "Allow uses the all-resources token"
+    },
+    {
+      "effect": "Deny",
+      "explanation": "NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+      "field": "NotAction",
+      "matched_values": [
+        "iam:*"
+      ],
+      "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+      "review_priority": "informational",
+      "rule_id": "IAM005",
+      "statement_context": {
+        "Condition": {
+          "StringNotEquals": {
+            "aws:RequestedRegion": "us-west-2"
+          }
+        },
+        "Effect": "Deny",
+        "NotAction": [
+          "iam:*"
+        ],
+        "Resource": "*",
+        "Sid": "SyntheticRegionalDeny"
+      },
+      "statement_index": 3,
+      "statement_sid": "SyntheticRegionalDeny",
+      "title": "Deny uses NotAction; manual review required"
+    }
+  ],
+  "limitations": [
+    "This is structural triage, not full AWS policy validation or an effective-permissions calculation.",
+    "Only identity-based policy documents are supported. Resource policies, trust policies, SCPs, and RCPs are out of scope.",
+    "Conditions and Deny statements are preserved but not evaluated; they do not suppress Allow rule matches.",
+    "Actions, ARNs, service resource support, policy variables, and condition operators are not checked against AWS catalogs.",
+    "No rule matches does not mean a policy is safe, deployable, or least privilege."
+  ],
+  "policy_context": {
+    "Statement": [
+      {
+        "Action": "*",
+        "Condition": {
+          "StringEquals": {
+            "aws:RequestedRegion": "us-west-2"
+          }
+        },
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticBroadAllow"
+      },
+      {
+        "Action": [
+          "s3:*",
+          "iam:Get*"
+        ],
+        "Effect": "Allow",
+        "Resource": "*",
+        "Sid": "SyntheticStorageWildcard"
+      },
+      {
+        "Effect": "Allow",
+        "NotAction": "iam:*",
+        "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+        "Sid": "SyntheticExclusionAllow"
+      },
+      {
+        "Condition": {
+          "StringNotEquals": {
+            "aws:RequestedRegion": "us-west-2"
+          }
+        },
+        "Effect": "Deny",
+        "NotAction": [
+          "iam:*"
+        ],
+        "Resource": "*",
+        "Sid": "SyntheticRegionalDeny"
+      }
+    ],
+    "Version": "2012-10-17"
+  },
+  "policy_version": "2012-10-17",
+  "rule_match_count": 8,
+  "schema_version": 1,
+  "statement_count": 4,
+  "tool": "iam-policy-reviewer"
+}
