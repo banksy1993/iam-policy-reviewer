@@ -56,7 +56,7 @@ Duplicate JSON keys, unknown fields, invalid supported shapes, missing/legacy ve
 python -m unittest discover -s tests -v
 ```
 
-Local validation: **29 tests passed on Python 3.12.16**. CI is configured for Python 3.11, 3.12, and 3.13; a hosted result is not claimed until those jobs have run. Tests cover exclusions, Deny handling, conditions, malformed input, duplicate keys, action wildcard types, HTML escaping, ordering, input/output collisions, and command-line behavior.
+Local validation: **29 tests passed on Python 3.12.16**. [GitHub Actions](https://github.com/banksy1993/iam-policy-reviewer/actions/runs/49012859041) passed all 29 tests and sample report generation on Python 3.11, 3.12, and 3.13. Tests cover exclusions, Deny handling, conditions, malformed input, duplicate keys, action wildcard types, HTML escaping, ordering, input/output collisions, and command-line behavior.
 
 Exit code `0` means the report was generated, including when review items exist. Exit code `2` means a usage, validation, read, or write error. Invalid input is fully checked before output creation, so it does not replace an existing report. Each output file is replaced atomically, but the pair is not a transaction: a write error can leave JSON and HTML from different runs. Inspect both files after any error, or choose a fresh output directory.
 
